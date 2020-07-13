@@ -32,13 +32,13 @@ func main() {
 
     mainRouter := router.MakeRouter() // create the main router used by our app
 	
-	// we add our handler as the main router
-	mainRouter.GET("/hello", hello) 
+    // we add our handler as the main router
+    mainRouter.GET("/hello", hello) 
 	
-	// let's make some parametric handlers
-	rout.GET("/activity/:user", writeData)
-	rout.GET("/activity/:user/:activity", writeData)
-	rout.GET("/activity/:user/:activity/comments/:comment", writeData)
+    // let's make some parametric handlers
+    mainRouter.GET("/activity/:user", writeData)
+    mainRouter.GET("/activity/:user/:activity", writeData)
+    mainRouter.GET("/activity/:user/:activity/comments/:comment", writeData)
 
     http.ListenAndServe(":8080", mainRouter) // start the server end enjoy your REST API!
 }
