@@ -18,7 +18,7 @@ import (
 // hello is our first handler!
 func hello(w http.ResponseWriter, _ *http.Request, _ *ParameterList) {
 	w.WriteHeader(200)
-	fmt.Fprintf(w, "HI sen(pi) <3")
+	fmt.Fprintf(w, "Hi sen(pi) <3")
 }
 
 // generic handler for a parametric route that prints available values by name
