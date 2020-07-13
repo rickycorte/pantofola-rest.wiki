@@ -12,7 +12,7 @@ Now that you have installed the library you are ready to create your first route
 import (
 	"fmt"
 	"net/http"
-	"github.com/rickycorte/pantofola-rest/router"
+	pantofola "github.com/rickycorte/pantofola-rest/router"
 )
 
 // hello is our first handler!
