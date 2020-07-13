@@ -16,28 +16,33 @@ import (
 )
 
 // hello is our first handler!
-func hello(r *router.Request) {
-
-	r.Reply(200, nil, "Hello!")
+func hello(w http.ResponseWriter, _ *http.Request, _ *ParameterList) {
+	w.WriteHeader(200)
+	fmt.Fprintf(w, "HI sen(pi) <3")
 }
 
-
-// notFound is our default handler that will be called if no route match
-// remember, routers have no default router set! You have to set it manually
-// this choise was made to prevent unexpected behaviours in subrouters
-func notFound(r *router.Request) {
-	r.Reply(404, nil, "Ohu nou a racoon ate our database!")
+// generic handler for a parametric route that prints available values by name
+func writeData(w http.ResponseWriter, r *http.Request, p *pantofola.ParameterList) {
+	w.WriteHeader(200)
+	fmt.Fprintf(w, r.RequestURI+"\n\nUser: "+p.Get("user")
+             +"\nActivity: "+p.Get("activity")+"\nComment: "+p.Get("comment"))
 }
 
 func main() {
 
     mainRouter := router.MakeRouter() // create the main router used by our app
-    
-    mainRouter.AddHandler("/hello", hello) // we add our handler as the main router
-
-    mainRouter.SetFallbackHandler(notFound) // add the default fallback handler
+	
+	// we add our handler as the main router
+	mainRouter.GET("/hello", hello) 
+	
+	// let's make some parametric handlers
+	rout.GET("/activity/:user", writeData)
+	rout.GET("/activity/:user/:activity", writeData)
+	rout.GET("/activity/:user/:activity/comments/:comment", writeData)
 
     http.ListenAndServe(":8080", mainRouter) // start the server end enjoy your REST API!
 }
+
+```
 
 ```
