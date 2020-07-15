@@ -22,7 +22,8 @@ func main() {
         apiRouter.GET("/", helloApi) 
         apiRouter.GET("/test", middlewares.NoCache(test)) // lets create our test path with disabled cache
 
-        http.ListenAndServe(":8080", middlewares.GlobalSimpleRequestLogging(apiRouter)) // lets add loggin to whole router
+        // lets add loggin to whole router
+        http.ListenAndServe(":8080", middlewares.GlobalSimpleRequestLogging(apiRouter)) 
 }
 ```
 Done. Our simple api is finished an ready!
